@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memories ❤️</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body { background:black; }
+
+.fade {
+  animation: fade 1.2s ease-in-out;
+}
+
+@keyframes fade {
+  from { opacity:0; transform:scale(0.95); }
+  to   { opacity:1; transform:scale(1); }
+}
+</style>
+</head>
+
+<body class="flex flex-col items-center justify-center h-screen text-white">
+
+<h1 class="text-4xl mb-6 font-bold text-pink-400">
+  LOVE BIRDS❤️
+</h1>
+
+<img id="memoryImg"
+     src="./images/m1.jpg"
+     class="w-[300px] h-[300px] rounded-xl object-cover fade"/>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" src="./audio/dance.mp4"></audio>
+
+<script>
+/* ---------- MUSIC CONTROL ---------- */
+const music = document.getElementById("bgMusic");
+music.volume = 0.8;
+
+// mark music as playing for next page
+localStorage.setItem("playMusic", "true");
+
+// browser safety play
+music.play().catch(() => {
+  document.body.addEventListener("click", () => {
+    music.play();
+  }, { once: true });
+});
+
+/* ---------- IMAGES ---------- */
+const images = [
+  "./images/image8.jpeg",
+  "./images/image9.jpeg",
+  "./images/image10.jpeg",
+  "./images/image11.jpeg",
+  "./images/image12.jpeg",
+  "./images/image13.jpeg",
+  "./images/image14.jpeg",
+  "./images/image15.jpeg",
+  "./images/image16.jpeg",
+  "./images/image17.jpeg",
+  "./images/image18.jpeg",
+  "./images/image19.jpeg",
+  "./images/image20.jpeg",
+  "./images/image21.jpeg",
+  "./images/image22.jpeg",
+  "./images/image23.jpeg",
+    "./images/image24.jpeg"
+
+
+
+];
+
+const img = document.getElementById("memoryImg");
+let index = 0;
+
+/* ✅ ADD THESE TWO LINES RIGHT HERE */
+img.src = images[0];          // show first image immediately
+img.classList.add("fade");
+/* ✅ END */
+
+/* 🔹 CALCULATION */
+const totalTime = 30000; // 30 sec
+const intervalTime = totalTime / images.length;
+
+const slide = setInterval(() => {
+  index++;
+
+  if (index >= images.length) {
+    clearInterval(slide);
+    return;
+  }
+
+  img.src = images[index];
+  img.classList.remove("fade");
+  void img.offsetWidth;
+  img.classList.add("fade");
+}, intervalTime);
+
+
+/* 🔹 AFTER 30 SEC → SHOW HEART PAGE */
+setTimeout(() => {
+  clearInterval(slide);
+  window.location.href = "heart.html";
+}, totalTime);
+
+</script>
+
+</body>
+</html>
+

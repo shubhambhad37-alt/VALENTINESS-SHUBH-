@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentines Day</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.gradient-background {
+  background: linear-gradient(180deg,#ffd0e5 0%,#ffe8f2 36%,#ffffff 100%);
+}
+
+.bounce2 {
+  animation: bounce2 2s ease infinite;
+}
+@keyframes bounce2 {
+  0%,20%,50%,80%,100% { transform: translateY(0); }
+  40% { transform: translateY(-20px); }
+  60% { transform: translateY(-10px); }
+}
+
+#countdownTimer {
+  position: fixed;
+  top: 5%;
+  right: 5%;
+  background:#ec4899;
+  color:white;
+  padding:12px 18px;
+  border-radius:16px;
+  font-size:24px;
+  font-weight:bold;
+  display:none;
+}
+</style>
+</head>
+
+<body class="gradient-background">
+
+<div class="flex items-center justify-center h-screen">
+  <div class="flex flex-col items-center p-4">
+
+    <img id="imageDisplay" src="./images/image1.gif"
+      class="rounded-md h-[300px] object-cover"/>
+
+    <h2 id="valentineQuestion"
+      class="text-4xl font-bold italic text-[#bd1e59] my-4">
+      Will you be my Valentine?
+    </h2>
+
+    <div id="responseButtons" class="flex gap-4 pt-5">
+      <button id="yesButton"
+        class="bounce2 px-4 py-2 bg-green-500 text-white rounded-md text-[20px]">
+        Yes
+      </button>
+
+      <button id="noButton"
+        class="px-4 py-2 bg-red-500 text-white rounded-md text-[20px]">
+        No
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="countdownTimer">5</div>
+
+<audio id="sadMusic" loop src="./audio/sad.mp3"></audio>
+<audio id="happyMusic" loop src="./audio/happy.mp3"></audio>
+
+<script type="module">
+import confetti from "https://cdn.skypack.dev/canvas-confetti";
+
+const yesBtn = document.getElementById("yesButton");
+const noBtn = document.getElementById("noButton");
+const image = document.getElementById("imageDisplay");
+const text = document.getElementById("valentineQuestion");
+const buttons = document.getElementById("responseButtons");
+const timerEl = document.getElementById("countdownTimer");
+
+const sadMusic = document.getElementById("sadMusic");
+const happyMusic = document.getElementById("happyMusic");
+
+let noCount = 0;
+
+const sadImages = [
+  "./images/image1.gif",
+  "./images/image2.gif",
+  "./images/image3.gif",
+  "./images/image4.gif",
+  "./images/image5.gif",
+  "./images/image6.gif"
+];
+
+const noTexts = [
+  "No",
+  "Are you sure Babe?",
+  "Shrau Babyy please 🥺",
+  "Don't do this Babyyy 😭",
+  "Heart breaking 💔",
+  "kr ajun no 😆"
+];
+
+noBtn.onclick = () => {
+  if (noCount >= sadImages.length - 1) return;
+
+  if (sadMusic.paused) sadMusic.play();
+  happyMusic.pause();
+
+  noCount++;
+  image.src = sadImages[noCount];
+  noBtn.textContent = noTexts[noCount];
+
+  // ✅ YES button grows every time
+  yesScale += 0.25;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  // optional: disable NO at end
+  if (noCount === sadImages.length - 1) {
+    noBtn.disabled = true;
+    noBtn.style.opacity = "0.4";
+  }
+};
+
+// ✅ YES BUTTON
+yesBtn.onclick = () => {
+  sadMusic.pause();
+  happyMusic.play();
+
+  image.src = "./images/image7.gif";
+  text.textContent = "Yayyy Nachooo ❤️🕺";
+  buttons.style.display = "none";
+
+  confetti({
+    particleCount: 150,
+    spread: 90
+  });
+
+
+  startCountdown();
+};
+
+function startCountdown() {
+  let timeLeft = 30;
+  timerEl.style.display = "block";
+  timerEl.textContent = timeLeft;
+
+  const timer = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      window.location.href = "memories.html";
+    }
+  }, 1000);
+}
+</script>
+<audio id="bgMusic" src="./audio/Main Tenu Samjhawan Ki.mp3" loop></audio>
+
+<!-- HEART PAGE IFRAME (hidden initially) -->
+<iframe 
+  id="heartFrame"
+  src="heart.html"
+  class="hidden"
+  style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 999;
+  ">
+</iframe>
+
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentines Day</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .gradient-background {
+      background: linear-gradient(
+        180deg,
+        #ffd0e5 0%,
+        #ffe8f2 36%,
+        #ffffff 100%
+      );
+    }
+
+    .bounce2 {
+      animation: bounce2 2s ease infinite;
+    }
+
+    @keyframes bounce2 {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-20px); }
+      60% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+
+<body class="gradient-background">
+
+<div class="flex items-center justify-center h-screen">
+  <div class="flex flex-col items-center p-4">
+
+    <img
+      id="imageDisplay"
+      src="./images/image1.gif"
+      class="rounded-md h-[300px]"
+      style="object-fit: cover;"
+    />
+
+    <h2
+      id="valentineQuestion"
+      class="text-4xl font-bold italic text-[#bd1e59] my-4"
+    >
+      Will you be my Valentine?
+    </h2>
+
+    <div class="flex gap-4 pt-5 items-center" id="responseButtons">
+      <button
+        id="yesButton"
+        class="bounce2 px-4 py-2 bg-green-500 text-white rounded-md text-[20px] hover:bg-green-400 transition"
+      >
+        Yes
+      </button>
+
+      <button
+        id="noButton"
+        class="px-4 py-2 bg-red-500 text-white rounded-md text-[20px] hover:bg-red-700 transition"
+      >
+        No
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🎵 AUDIO -->
+<audio id="sadMusic" loop>
+  <source src="./audio/sad.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="happyMusic" loop>
+  <source src="./audio/happy.mp3" type="audio/mpeg">
+</audio>
+
+<script type="module">
+  import confetti from "https://cdn.skypack.dev/canvas-confetti";
+
+  const yesButton = document.getElementById("yesButton");
+  const noButton = document.getElementById("noButton");
+  const imageDisplay = document.getElementById("imageDisplay");
+  const valentineQuestion = document.getElementById("valentineQuestion");
+  const responseButtons = document.getElementById("responseButtons");
+  const sadMusic = document.getElementById("sadMusic");
+  const happyMusic = document.getElementById("happyMusic");
+
+  let noClickCount = 0;
+
+  // ❗ IMPORTANT:
+  // image6 = LAST SAD IMAGE
+  // image7 = YES IMAGE ONLY
+  const sadImages = [
+    "./images/image1.gif",
+    "./images/image2.gif",
+    "./images/image3.gif",
+    "./images/image4.gif",
+    "./images/image5.gif",
+    "./images/image6.gif"
+  ];
+
+  const noTexts = [
+    "No",
+    "Are you sure Babe?",
+    "Babyy please 🥺",
+    "Don't do this Shrau Baal 😭",
+    "Shrau My heart is breaking 💔",
+    "atta kr click 👉👈"
+  ];
+
+  // ❌ NO BUTTON
+  noButton.addEventListener("click", () => {
+
+    if (noClickCount >= sadImages.length - 1) return;
+
+    if (sadMusic.paused) sadMusic.play();
+    happyMusic.pause();
+    happyMusic.currentTime = 0;
+
+    noClickCount++;
+
+    imageDisplay.src = sadImages[noClickCount];
+    noButton.textContent = noTexts[noClickCount];
+
+    // Grow YES button
+    yesButton.style.transform = `scale(${1 + noClickCount * 0.25})`;
+
+    // 🚫 FINAL NO → DISABLE COMPLETELY
+    if (noClickCount === sadImages.length - 1) {
+      noButton.disabled = true;
+      noButton.style.opacity = "0.4";
+      noButton.style.cursor = "not-allowed";
+    }
+  });
+
+  // ✅ YES BUTTON (ONLY PLACE WHERE HAPPY THINGS HAPPEN)
+  yesButton.addEventListener("click", () => {
+
+    sadMusic.pause();
+    sadMusic.currentTime = 0;
+
+    happyMusic.play();
+
+    imageDisplay.src = "./images/image7.gif"; // ❤️ ONLY HERE
+    valentineQuestion.textContent = "Yayyy NACHOO!! ❤️🕺";
+    responseButtons.style.display = "none";
+
+    confetti({
+      particleCount: 150,
+      spread: 90,
+      origin: { y: 0.6 }
+    });
+  });
+</script>
+<audio id="bgMusic" src="./audio/dance.mp4" loop></audio>
+
+<!-- HEART PAGE IFRAME (hidden initially) -->
+<iframe 
+  id="heartFrame"
+  src="heart.html"
+  class="hidden"
+  style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 999;
+  ">
+</iframe>
+
+
+</body>
+</html>
+
+</body>
+</html>
+
+
+

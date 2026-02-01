@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  overflow: hidden;
+}
+
+.heart-container {
+  width: 300px;
+  position: relative;
+}
+
+.heart-photo {
+  width: 100%;
+  display: block;
+  clip-path: url(#heartClip);
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.heart-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
